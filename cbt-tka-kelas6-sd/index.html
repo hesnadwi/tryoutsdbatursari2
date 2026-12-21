@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMULASI TES KEMAMPUAN AKADEMIK (TKA) - SD KELAS VI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="text-slate-800">
+
+  <!-- HEADER GLOBAL -->
+  <header class="bg-blue-700 text-white shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img id="headerLogo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23ffffff'/><text x='32' y='40' font-size='22' text-anchor='middle' fill='%231d4ed8' font-weight='bold'>SD</text></svg>" alt="Logo Sekolah" class="w-11 h-11 rounded-full bg-white object-cover border-2 border-blue-200" />
+        <div>
+          <div id="headerSchoolName" class="font-extrabold text-sm md:text-base tracking-wide">SD NEGERI HARAPAN BANGSA</div>
+          <div id="headerSchoolYear" class="text-xs text-blue-100">Tahun Pelajaran 2026/2027</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="showView('home')" class="bg-blue-600 hover:bg-blue-500 px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold">Beranda</button>
+        <button onclick="showView('teacherLogin')" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold">Dashboard Guru</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW: HOME / HALAMAN UTAMA -->
+  <section id="view-home" class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+    <div class="card-modern p-6 md:p-10 text-center bg-gradient-to-br from-white via-blue-50 to-sky-50">
+      <img id="homeLogo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%231d4ed8'/><text x='32' y='40' font-size='22' text-anchor='middle' fill='%23ffffff' font-weight='bold'>SD</text></svg>" alt="Logo Sekolah" class="w-20 h-20 mx-auto rounded-full shadow-md object-cover border-4 border-white mb-4" />
+      <h1 class="text-2xl md:text-4xl font-extrabold text-blue-800 leading-tight">SIMULASI TES KEMAMPUAN AKADEMIK (TKA)</h1>
+      <h2 class="text-lg md:text-2xl font-bold text-amber-500 mt-1">SEKOLAH DASAR KELAS VI</h2>
+      <p class="text-slate-600 mt-2 text-sm md:text-base max-w-2xl mx-auto">
+        Latihan ujian berbasis komputer untuk mata pelajaran <strong>Matematika</strong> dan <strong>Bahasa Indonesia</strong>. Kerjakan dengan teliti, jujur, dan percaya diri!
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl mx-auto mt-8">
+        <button onclick="showView('studentLogin')" class="btn-primary text-lg py-4 flex items-center justify-center gap-2 shadow-lg">
+          Masuk Siswa
+        </button>
+        <button onclick="showView('teacherLogin')" class="btn-warning text-lg py-4 flex items-center justify-center gap-2 shadow-lg">
+          Dashboard Guru
+        </button>
+      </div>
+
+      <!-- PANEL MATA PELAJARAN -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 text-left">
+        <div class="card-modern p-5 border-t-4 border-t-blue-600">
+          <h3 class="text-xl font-extrabold text-blue-700 mb-2">1. MATEMATIKA</h3>
+          <p class="text-sm text-slate-600 mb-3">3 Paket Soal (Masing-masing 30 soal: PG, PG Kompleks, Benar/Salah)</p>
+          <ul class="text-sm text-slate-700 space-y-1">
+            <li>• Paket Matematika 1</li>
+            <li>• Paket Matematika 2</li>
+            <li>• Paket Matematika 3</li>
+          </ul>
+        </div>
+        <div class="card-modern p-5 border-t-4 border-t-emerald-600">
+          <h3 class="text-xl font-extrabold text-emerald-700 mb-2">2. BAHASA INDONESIA</h3>
+          <p class="text-sm text-slate-600 mb-3">3 Paket Soal (Masing-masing 30 soal: PG, PG Kompleks, Benar/Salah)</p>
+          <ul class="text-sm text-slate-700 space-y-1">
+            <li>• Paket Bahasa Indonesia 1</li>
+            <li>• Paket Bahasa Indonesia 2</li>
+            <li>• Paket Bahasa Indonesia 3</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: LOGIN SISWA -->
+  <section id="view-studentLogin" class="hidden max-w-xl mx-auto px-4 py-8">
+    <div class="card-modern p-6 md:p-8">
+      <h2 class="text-2xl font-extrabold text-blue-800 text-center mb-1">Login Siswa</h2>
+      <p class="text-sm text-slate-500 text-center mb-6">Lengkapi identitas dan masukkan token ujian dari guru.</p>
+
+      <form id="studentLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold mb-1">Nama Lengkap</label>
+          <input id="stuName" type="text" required placeholder="Contoh: Siti Rahmawati" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold mb-1">Nomor Absen</label>
+            <input id="stuAbsen" type="number" min="1" required placeholder="12" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1">Kelas</label>
+            <input id="stuClass" type="text" required placeholder="VI-A" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">Mata Pelajaran</label>
+          <select id="stuSubject" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="Matematika">Matematika</option>
+            <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">Paket Soal</label>
+          <select id="stuPackage" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">Token Ujian</label>
+          <input id="stuToken" type="text" required placeholder="Masukkan token dari guru" class="w-full uppercase border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold tracking-widest" />
+        </div>
+        <div id="stuLoginError" class="hidden text-sm text-red-600 bg-red-50 p-3 rounded-xl font-semibold"></div>
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="showView('home')" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl py-3">Kembali</button>
+          <button type="submit" class="w-2/3 btn-primary py-3 text-base">Mulai Ujian</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW: HALAMAN UJIAN CBT -->
+  <section id="view-exam" class="hidden max-w-7xl mx-auto px-4 py-5">
+    <div class="card-modern p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div id="examStudentInfo" class="font-extrabold text-blue-800 text-base md:text-lg"></div>
+        <div id="examPackageInfo" class="text-xs md:text-sm text-slate-600"></div>
+      </div>
+      <div class="bg-red-50 border border-red-200 px-4 py-2 rounded-xl text-center">
+        <div class="text-[11px] font-bold text-red-600 uppercase">Sisa Waktu</div>
+        <div id="examTimer" class="text-xl font-extrabold text-red-700 font-mono">75:00</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+      <!-- AREA SOAL -->
+      <div class="lg:col-span-3 card-modern p-5 md:p-7 flex flex-col justify-between min-h-[420px]">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+            <span id="examQNumberBadge" class="bg-blue-100 text-blue-800 font-extrabold px-3 py-1 rounded-lg text-sm">Soal 1</span>
+            <span id="examQTypeBadge" class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-xs">Pilihan Ganda</span>
+          </div>
+          <div id="examStimulus"></div>
+          <div id="examQText" class="text-base md:text-lg font-semibold text-slate-900 leading-relaxed mb-5"></div>
+          <div id="examOptions" class="space-y-3"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-4 border-t border-slate-200">
+          <button onclick="prevQuestion()" class="btn-primary bg-blue-600 hover:bg-blue-700">SEBELUMNYA</button>
+          <button onclick="toggleDoubt()" class="btn-warning">RAGU-RAGU</button>
+          <button id="btnNextQuestion" onclick="nextQuestion()" class="btn-success">SELANJUTNYA</button>
+        </div>
+      </div>
+
+      <!-- NAVIGASI NOMOR -->
+      <div class="card-modern p-4">
+        <h3 class="font-extrabold text-slate-800 mb-3 text-sm">Daftar Nomor Soal</h3>
+        <div id="examPalette" class="grid grid-cols-5 gap-2 mb-4"></div>
+        <div class="text-xs text-slate-600 space-y-1.5 mb-5">
+          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-slate-200 inline-block"></span> Belum dijawab</div>
+          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-green-600 inline-block"></span> Sudah dijawab</div>
+          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-yellow-400 inline-block"></span> Ragu-ragu</div>
+        </div>
+        <button onclick="openFinishModal()" class="w-full btn-danger py-3">Selesaikan Ujian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL KONFIRMASI SELESAI -->
+  <div id="finishModal" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+    <div class="card-modern p-6 max-w-md w-full text-center">
+      <h3 class="text-xl font-extrabold text-slate-900 mb-2">Apakah Anda yakin ingin menyelesaikan ujian?</h3>
+      <p id="finishSummaryText" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex gap-3">
+        <button onclick="closeFinishModal()" class="w-1/2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl py-3">Kembali ke soal</button>
+        <button onclick="submitExam()" class="w-1/2 btn-success py-3">Selesaikan ujian</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW: HASIL UJIAN SISWA -->
+  <section id="view-result" class="hidden max-w-2xl mx-auto px-4 py-10">
+    <div class="card-modern p-8 text-center">
+      <h2 class="text-2xl font-extrabold text-blue-800 mb-1">Ujian Selesai!</h2>
+      <p class="text-sm text-slate-600 mb-6">Hasil ujian Anda telah tersimpan dengan aman.</p>
+      <div class="bg-blue-50 rounded-2xl p-6 mb-6">
+        <div class="text-sm font-bold text-blue-700">NILAI AKHIR</div>
+        <div id="resScore" class="text-5xl font-extrabold text-blue-900 my-1">0</div>
+        <div id="resMeta" class="text-xs text-slate-600"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="bg-green-50 p-3 rounded-xl"><div class="text-xs font-bold text-green-700">Benar</div><div id="resCorrect" class="text-2xl font-extrabold text-green-800">0</div></div>
+        <div class="bg-red-50 p-3 rounded-xl"><div class="text-xs font-bold text-red-700">Salah</div><div id="resWrong" class="text-2xl font-extrabold text-red-800">0</div></div>
+        <div class="bg-slate-100 p-3 rounded-xl"><div class="text-xs font-bold text-slate-700">Kosong</div><div id="resEmpty" class="text-2xl font-extrabold text-slate-800">0</div></div>
+      </div>
+      <div id="studentDiscussionContainer" class="hidden text-left mt-6 border-t pt-4"></div>
+      <button onclick="showView('home')" class="btn-primary px-8 py-3 mt-4">Kembali ke Beranda</button>
+    </div>
+  </section>
+
+  <!-- VIEW: LOGIN GURU -->
+  <section id="view-teacherLogin" class="hidden max-w-md mx-auto px-4 py-12">
+    <div class="card-modern p-8">
+      <h2 class="text-2xl font-extrabold text-blue-800 text-center mb-1">Login Dashboard Guru</h2>
+      <p class="text-xs text-slate-500 text-center mb-6">Default demo: <code>guru</code> / <code>admin123</code></p>
+      <form id="teacherLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold mb-1">Username</label>
+          <input id="tUser" type="text" required class="w-full border border-slate-300 rounded-xl px-4 py-2.5" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">Password</label>
+          <input id="tPass" type="password" required class="w-full border border-slate-300 rounded-xl px-4 py-2.5" />
+        </div>
+        <div id="tLoginError" class="hidden text-sm text-red-600 bg-red-50 p-3 rounded-xl font-semibold"></div>
+        <button type="submit" class="w-full btn-primary py-3">Masuk Dashboard</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW: DASHBOARD GURU -->
+  <section id="view-teacher" class="hidden max-w-7xl mx-auto px-4 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <!-- SIDEBAR -->
+      <aside class="lg:col-span-1 card-modern p-4 h-fit no-print space-y-1">
+        <div class="font-extrabold text-blue-800 text-sm px-2 pb-2 mb-2 border-b">MENU GURU</div>
+        <button onclick="switchTeacherTab('overview')" class="sidebar-link active" id="tab-overview">Dashboard Utama</button>
+        <button onclick="switchTeacherTab('packages')" class="sidebar-link" id="tab-packages">Manajemen Paket</button>
+        <button onclick="switchTeacherTab('tokens')" class="sidebar-link" id="tab-tokens">Manajemen Token</button>
+        <button onclick="switchTeacherTab('results')" class="sidebar-link" id="tab-results">Data Hasil Ujian</button>
+        <button onclick="switchTeacherTab('analysis')" class="sidebar-link" id="tab-analysis">Analisis Hasil TKA</button>
+        <button onclick="switchTeacherTab('discussion')" class="sidebar-link" id="tab-discussion">Pembahasan Soal</button>
+        <button onclick="switchTeacherTab('settings')" class="sidebar-link" id="tab-settings">Pengaturan Sekolah</button>
+        <button onclick="showView('home')" class="sidebar-link text-red-600 mt-4">Keluar</button>
+      </aside>
+
+      <!-- KONTEN GURU -->
+      <main class="lg:col-span-4 space-y-6">
+        <div id="teacherTabContent"></div>
+      </main>
+    </div>
+  </section>
+
+  <script src="firebase-config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
